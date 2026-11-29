@@ -479,6 +479,12 @@ export default function OrdersPanel() {
                   {" "}{selected.customer.district}
                 </p>
 
+                {selected.customer.postCode && (
+                  <p className="text-sm text-gray-600">
+                    Postcode: {selected.customer.postCode}
+                  </p>
+                )}
+
                 {selected.customer.email && (
                   <p className="mt-3 text-sm">
                     {selected.customer.email}

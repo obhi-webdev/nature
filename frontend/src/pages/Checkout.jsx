@@ -330,15 +330,35 @@ export default function Checkout() {
                   {[
                     ["আপনার নাম", "name", "সম্পূর্ণ নাম", true, "text"],
                     ["মোবাইল নম্বর", "phone", "01XXXXXXXXX", true, "tel"],
-                    ["Email (Optional)", "email", "you@example.com", false, "email"],
+                    ["ইমেইল (Optional)", "email", "example@gmail.com", false, "email"],
                     ["জেলা", "district", "আপনার জেলা", true, "text"],
-                    ["Post Code (Optional)", "postCode", "2200", false, "text"]
+                    ["পোস্ট কোড (Optional)", "postCode", "2200", false, "text"]
                   ].map(([label,key,placeholder,required,type]) => (
                     <label key={key} className="block text-sm font-medium">
                       {label}
                       <input
                         type={type}
                         required={required}
+                        name={key}
+                        autoComplete={{
+                          name: "name",
+                          phone: "tel",
+                          email: "email",
+                          district: "address-level2",
+                          postCode: "postal-code"
+                        }[key]}
+                        maxLength={{
+                          name: 100,
+                          phone: 11,
+                          email: 254,
+                          district: 100,
+                          postCode: 10
+                        }[key]}
+                        inputMode={
+                          key === "postCode"
+                            ? "numeric"
+                            : undefined
+                        }
                         placeholder={placeholder}
                         className={inputClass}
                         value={form[key]}
@@ -364,10 +384,12 @@ export default function Checkout() {
                   </label>
 
                   <label className="sm:col-span-2 text-sm font-medium">
-                    Order Note (Optional)
+                    অর্ডার নোট (Optional)
                     <textarea
-                      rows={2}
+                      name="note"
+                      rows={3}
                       maxLength={500}
+                      placeholder="অর্ডার সম্পর্কে বিশেষ কোনো নির্দেশনা থাকলে লিখুন..."
                       className={inputClass}
                       value={form.note}
                       onChange={e => update("note",e.target.value)}
