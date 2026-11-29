@@ -53,8 +53,8 @@ export default function SettingsPanel() {
   async function uploadImage(file, category) {
     if (!file || uploading) return;
 
-    if (file.size > 5 * 1024 * 1024) {
-      setError("Maximum file size is 5 MB.");
+    if (file.size > 4 * 1024 * 1024) {
+      setError("Maximum file size is 4 MB.");
       return;
     }
 

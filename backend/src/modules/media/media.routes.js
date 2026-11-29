@@ -52,7 +52,7 @@ const upload = multer({
   storage: multer.memoryStorage(),
 
   limits: {
-    fileSize: 5 * 1024 * 1024,
+    fileSize: 4 * 1024 * 1024,
     files: 1,
     fields: 2,
     parts: 4,
@@ -244,7 +244,7 @@ router.use((error, req, res, next) => {
       success: false,
       message:
         error.code === "LIMIT_FILE_SIZE"
-          ? "Maximum image size is 5 MB"
+          ? "Maximum image size is 4 MB"
           : "Invalid upload request",
     });
   }

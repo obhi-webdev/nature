@@ -87,8 +87,8 @@ export default function PageEditor() {
   async function upload(file, category, apply) {
     if (!file || uploading || saving) return;
 
-    if (file.size > 5 * 1024 * 1024) {
-      setError("Maximum image size is 5 MB");
+    if (file.size > 4 * 1024 * 1024) {
+      setError("Maximum image size is 4 MB");
       return;
     }
 
