@@ -9,6 +9,6 @@
   "scripts": {
     "build": "npm run build --prefix frontend",
     "start": "npm run start --prefix backend",
-    "install:apps": "npm ci --prefix backend && npm ci --prefix frontend"
+    "install:apps": "npm ci --prefix backend --omit=dev && npm ci --prefix frontend --include=dev"
   }
 }
