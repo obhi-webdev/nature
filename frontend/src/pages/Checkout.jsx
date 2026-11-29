@@ -330,9 +330,7 @@ export default function Checkout() {
                   {[
                     ["আপনার নাম", "name", "সম্পূর্ণ নাম", true, "text"],
                     ["মোবাইল নম্বর", "phone", "01XXXXXXXXX", true, "tel"],
-                    ["ইমেইল (Optional)", "email", "example@gmail.com", false, "email"],
                     ["জেলা", "district", "আপনার জেলা", true, "text"],
-                    ["পোস্ট কোড (Optional)", "postCode", "2200", false, "text"]
                   ].map(([label,key,placeholder,required,type]) => (
                     <label key={key} className="block text-sm font-medium">
                       {label}
@@ -383,19 +381,6 @@ export default function Checkout() {
                     />
                   </label>
 
-                  <label className="sm:col-span-2 text-sm font-medium">
-                    অর্ডার নোট (Optional)
-                    <textarea
-                      name="note"
-                      rows={3}
-                      maxLength={500}
-                      placeholder="অর্ডার সম্পর্কে বিশেষ কোনো নির্দেশনা থাকলে লিখুন..."
-                      className={inputClass}
-                      value={form.note}
-                      onChange={e => update("note",e.target.value)}
-                      disabled={submitting}
-                    />
-                  </label>
                 </div>
               </section>
 
