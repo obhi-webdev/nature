@@ -122,6 +122,19 @@ export default function SiteFooter() {
         <div className="border-t border-white/10 mt-8 pt-6 text-sm text-white/50">
           {s.copyright ||
             `© ${new Date().getFullYear()} ${s.brandName}. All rights reserved.`}
+
+          <button
+            type="button"
+            className="ml-4 text-white/50 hover:text-white underline"
+            onClick={() =>
+              window.dispatchEvent(
+                new Event("arisha-open-privacy")
+              )
+            }
+          >
+            Privacy
+          </button>
+
         </div>
 
       </div>

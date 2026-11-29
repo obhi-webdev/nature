@@ -55,6 +55,20 @@ export default function TrackingProvider() {
 
   }, [location.key, consent]);
 
+  useEffect(() => {
+
+    const open = () => setPreferences(true);
+
+    window.addEventListener(
+      "arisha-open-privacy", open
+    );
+
+    return () => window.removeEventListener(
+      "arisha-open-privacy", open
+    );
+
+  }, []);
+
   function choose(value) {
 
     setConsent(value);
@@ -66,12 +80,7 @@ export default function TrackingProvider() {
 
   return (
     <>
-      <button
-        onClick={() => setPreferences(true)}
-        className="fixed bottom-24 left-3 z-40 bg-white border rounded-lg px-3 py-2 text-xs shadow-sm"
-      >
-        Privacy Settings
-      </button>
+
 
       {preferences && (
         <section
