@@ -1,6 +1,56 @@
 import { ImageIcon, PlayCircle } from "lucide-react";
 
-// ARISHA_BENEFITS_MEDIA_V3
+
+// ARISHA_VIDEO_PLAYER_V4
+// ARISHA_DETAILS_CLEAN_V5
+function YouTubePlayer({ embed, title }) {
+  const videoId = embed.split("/embed/")[1]?.split("?")[0];
+
+  if (!videoId || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+    return null;
+  }
+
+  const params = new URLSearchParams({
+    autoplay: "1",
+    mute: "1",
+    loop: "1",
+    playlist: videoId,
+    playsinline: "1",
+    controls: "1"
+  });
+
+  const playerUrl =
+    `https://www.youtube-nocookie.com/embed/${videoId}?${params}`;
+
+  return (
+    <div className="arisha-v3-media-frame">
+      <div className="arisha-v3-video-wrap">
+        <iframe
+          src={playerUrl}
+          title={title || "Product video"}
+          loading="eager"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      </div>
+
+      <div className="arisha-v3-media-caption">
+        <span className="flex items-center gap-2">
+          <PlayCircle size={16}/>
+          Product Video
+        </span>
+        <a
+          href={`https://www.youtube.com/watch?v=${videoId}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Watch on YouTube
+        </a>
+      </div>
+    </div>
+  );
+}
 
 function youtubeEmbed(value) {
   try {
@@ -89,30 +139,16 @@ export default function BenefitsMedia({
     const embed = youtubeEmbed(videoUrl);
 
     if (embed) {
-      return (
-        <div className="arisha-v3-media-frame">
-          <div className="arisha-v3-video-wrap">
-            <iframe
-              src={embed}
-              title={title || "Product video"}
-              loading="lazy"
-              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          </div>
-          <div className="arisha-v3-media-caption">
-            <PlayCircle size={16}/>
-            Watch Product Video
-          </div>
-        </div>
-      );
+      return <YouTubePlayer embed={embed} title={title} />;
     }
 
     if (directVideo(videoUrl)) {
       return (
         <div className="arisha-v3-media-frame">
           <video
+            autoPlay
+            muted
+            loop
             controls
             playsInline
             preload="metadata"

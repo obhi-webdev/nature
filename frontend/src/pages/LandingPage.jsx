@@ -354,7 +354,7 @@ export default function LandingPage() {
       ) : (
         <main>
           <section id="product" className="hero-section arisha-v2-hero">
-            <div className="site-container grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <div className="site-container grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
 
               <div className="hero-image-frame arisha-v2-image-frame">
                 <ProductImage
@@ -555,7 +555,7 @@ export default function LandingPage() {
                 />
               ) : null}
 
-              <div>
+              <div className="arisha-v4-details-copy">
                 <div className="brand-tag mb-5">
                   <Leaf size={15} />
                   Product Details
@@ -565,18 +565,36 @@ export default function LandingPage() {
                   {pageContent?.benefitsHeading || "প্রোডাক্টের বিস্তারিত ও বিশেষত্ব"}
                 </h2>
 
-                <div className="arisha-v2-description mt-7">
-                  {String(product.description || "")
-                    .split(/\n+/)
-                    .map(text => text.trim())
-                    .filter(Boolean)
-                    .map((text, index) => (
-                      <p key={index}>{text}</p>
-                    ))}
+                <div className="arisha-v2-description arisha-v5-description mt-7">
+                  {(() => {
+                    const paragraphs = String(product.description || "")
+                      .split(/\n+/)
+                      .map(text => text.trim())
+                      .filter(Boolean);
+
+                    return (
+                      <>
+                        {paragraphs.slice(0, 2).map((text, index) => (
+                          <p key={index}>{text}</p>
+                        ))}
+
+                        {paragraphs.length > 2 && (
+                          <details className="arisha-v5-more">
+                            <summary>সম্পূর্ণ বিস্তারিত পড়ুন</summary>
+                            <div className="arisha-v5-more-content">
+                              {paragraphs.slice(2).map((text, index) => (
+                                <p key={index + 2}>{text}</p>
+                              ))}
+                            </div>
+                          </details>
+                        )}
+                      </>
+                    );
+                  })()}
                 </div>
               </div>
 
-              <div className={`grid sm:grid-cols-2 gap-4 ${
+              <div className={`arisha-v4-benefit-list grid sm:grid-cols-2 gap-4 ${
                 (
                   pageContent?.benefitsMediaType === "image" &&
                   pageContent?.benefitsMediaImage

@@ -462,11 +462,13 @@ input:focus-visible {
       #f3f6ef 56%,
       #e9f0e6 100%
     );
-  padding-block: clamp(62px, 7vw, 112px);
+  padding-block: clamp(30px, 3.5vw, 52px);
 }
 
+/* ARISHA_HERO_ALIGNMENT_V6 */
 .arisha-v2-hero .site-container {
   max-width: 1260px;
+  align-items: start;
 }
 
 .arisha-v2-image-frame {
@@ -827,7 +829,7 @@ input:focus-visible {
   }
 
   .arisha-premium-v2 .arisha-v2-hero {
-    padding-block: 42px 58px;
+    padding-block: 24px 42px;
   }
 
   .arisha-v2-image-frame {
@@ -889,91 +891,256 @@ input:focus-visible {
 }
 
 
-/* ARISHA_BENEFITS_MEDIA_V3 */
+/* === ARISHA_DETAILS_CLEAN_V5 === */
 
-.arisha-v3-benefits-grid {
-  align-items: start;
+/* Section */
+.arisha-premium-v2 .arisha-v2-benefits {
+  background: linear-gradient(
+    135deg,
+    #fafaf7 0%,
+    #f1f5ee 100%
+  );
+  padding: 80px 0 88px;
 }
 
-.arisha-v3-media-frame {
-  margin: 0;
+.arisha-v2-benefits .arisha-v3-benefits-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(26px, 4vw, 64px);
+  row-gap: 28px;
+}
+
+/* Left column */
+.arisha-v3-benefits-grid > .arisha-v4-details-copy {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.arisha-v4-details-copy h2 {
+  font-size: clamp(30px, 3vw, 45px);
+  line-height: 1.22;
+  letter-spacing: -.025em;
+  color: #183b2b;
+  text-wrap: balance;
+}
+
+.arisha-v4-details-copy h2::after {
+  content: "";
+  display: block;
+  width: 58px;
+  height: 3px;
+  background: #b89a60;
+  border-radius: 9px;
+  margin: 22px 0 0;
+}
+
+/* Compact product description */
+.arisha-v4-details-copy .arisha-v5-description {
+  max-height: none;
+  overflow: visible;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #e4e9df;
+  padding: clamp(22px, 3vw, 32px);
+  box-shadow: 0 12px 35px rgba(20, 50, 30, .035);
+}
+
+.arisha-v5-description p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #526257;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+.arisha-v5-description p:first-child {
+  color: #193c2a;
+  font-weight: 700;
+}
+
+.arisha-v5-description p:last-child {
+  margin-bottom: 0;
+}
+
+.arisha-v5-more {
+  margin-top: 16px;
+  border-top: 1px solid #edf0e9;
+  padding-top: 17px;
+}
+
+.arisha-v5-more summary {
+  cursor: pointer;
+  color: #20583b;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 6px 0;
+  list-style-position: inside;
+}
+
+.arisha-v5-more summary:hover {
+  color: #34804f;
+}
+
+.arisha-v5-more-content {
+  margin-top: 20px;
+}
+
+.arisha-v5-more-content p {
+  margin-bottom: 16px;
+}
+
+/* Right column: image or video */
+.arisha-v3-benefits-grid > .arisha-v3-media-frame {
+  grid-column: 2;
+  grid-row: 1;
+  position: static;
+  top: auto;
   width: 100%;
   min-width: 0;
-  overflow: hidden;
+  max-width: none;
+  margin: 0;
   padding: 12px;
-  border-radius: 26px;
-  background: #ffffff;
+  border-radius: 23px;
   border: 1px solid #e4eadd;
-  box-shadow: 0 20px 55px rgba(20, 54, 32, .08);
+  background: #fff;
+  box-shadow: 0 15px 45px rgba(20, 50, 30, .065);
+  overflow: hidden;
 }
 
 .arisha-v3-media-image {
+  display: block;
   width: 100%;
   height: auto;
-  max-height: 620px;
-  display: block;
+  max-height: 470px;
   object-fit: contain;
-  border-radius: 18px;
-  background: #f4f6f0;
+  border-radius: 15px;
+  background: #f7f8f4;
 }
 
 .arisha-v3-video-wrap {
+  position: relative;
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 18px;
-  background: #142d20;
+  border-radius: 15px;
+  background: #193b2b;
 }
 
 .arisha-v3-video-wrap iframe {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   border: 0;
 }
 
 .arisha-v3-direct-video {
   display: block;
   width: 100%;
-  max-height: 600px;
-  border-radius: 18px;
-  background: #142d20;
+  max-height: 470px;
+  border-radius: 15px;
+  background: #193b2b;
 }
 
 .arisha-v3-media-caption {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 16px 8px 5px;
-  color: #365b44;
-  font-size: 13px;
-  font-weight: 700;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 7px 4px;
+  color: #27553c;
+  font-size: 12px;
+  font-weight: 750;
 }
 
-.arisha-v3-benefits-grid > div {
+.arisha-v3-media-caption a {
+  color: #52725c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Benefits cards: below both columns */
+.arisha-v3-benefits-grid > .arisha-v4-benefit-list {
+  grid-column: 1 / -1;
+  grid-row: 2;
   min-width: 0;
+  gap: 14px;
 }
 
+.arisha-v4-benefit-list .benefit-card {
+  padding: 22px;
+  border: 1px solid #e4e9df;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: none;
+}
+
+/* When no media is selected */
+.arisha-v3-benefits-grid:not(
+  :has(> .arisha-v3-media-frame)
+) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.arisha-v3-benefits-grid:not(
+  :has(> .arisha-v3-media-frame)
+) > .arisha-v4-details-copy {
+  max-width: 800px;
+}
+
+/* Responsive: media first */
 @media (max-width: 1023px) {
-  .arisha-v3-benefits-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .arisha-premium-v2 .arisha-v2-benefits {
+    padding: 58px 0 70px;
   }
 
-  .arisha-v3-media-frame {
-    max-width: 720px;
-    margin-inline: auto;
+  .arisha-v2-benefits .arisha-v3-benefits-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .arisha-v3-benefits-grid > .arisha-v3-media-frame {
+    order: 0;
+    width: 100%;
+  }
+
+  .arisha-v3-benefits-grid > .arisha-v4-details-copy {
+    order: 1;
+    width: 100%;
+  }
+
+  .arisha-v3-benefits-grid > .arisha-v4-benefit-list {
+    order: 2;
+    width: 100%;
   }
 }
 
 @media (max-width: 640px) {
-  .arisha-v3-media-frame {
+  .arisha-premium-v2 .arisha-v2-benefits {
+    padding: 42px 0 56px;
+  }
+
+  .arisha-v4-details-copy h2 {
+    font-size: 29px;
+  }
+
+  .arisha-v4-details-copy .arisha-v5-description {
+    padding: 20px;
+  }
+
+  .arisha-v3-benefits-grid > .arisha-v3-media-frame {
     padding: 8px;
-    border-radius: 20px;
+    border-radius: 18px;
   }
 
   .arisha-v3-media-image,
-  .arisha-v3-video-wrap,
-  .arisha-v3-direct-video {
-    border-radius: 14px;
+  .arisha-v3-video-wrap {
+    border-radius: 12px;
   }
 }
