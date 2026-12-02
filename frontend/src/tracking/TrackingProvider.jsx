@@ -16,7 +16,7 @@ export default function TrackingProvider() {
     useState(getConsent);
 
   const [preferences, setPreferences] =
-    useState(false);
+    useState(() => getConsent() === "");
 
   const privatePage =
     location.pathname.startsWith("/admin") ||

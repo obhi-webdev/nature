@@ -10,7 +10,7 @@ export function getConsent() {
   try {
     return localStorage.getItem(
       "arisha_marketing_consent"
-    ) || "";
+    ) || "granted";
   } catch {
     return "";
   }

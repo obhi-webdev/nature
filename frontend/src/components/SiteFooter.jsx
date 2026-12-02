@@ -48,95 +48,115 @@ export default function SiteFooter() {
     : digits;
 
   return (
-    <footer className="bg-[#172e20] text-white py-12">
+    <footer className="arisha-v2-footer">
       <div className="site-container">
-
-        <div className="grid md:grid-cols-2 gap-8">
-
-          <div>
-            <div className="flex items-center gap-3 font-bold text-xl">
-              <SiteBrand/>
+        <div className="arisha-v2-footer-top">
+          <div className="arisha-v2-footer-brand">
+            <div className="arisha-v2-footer-logo">
+              <SiteBrand />
             </div>
 
-            <div className="flex gap-4 mt-6">
+            <p className="arisha-v2-footer-description">
+              প্রকৃতির ছোঁয়ায় যত্নে বাছাই করা পণ্য।
+              আপনার প্রতিদিনের প্রয়োজনের জন্য
+              সহজ ও সুন্দর অনলাইন শপিং অভিজ্ঞতা।
+            </p>
 
+            <div className="arisha-v2-socials">
               {s.facebookUrl && (
-                <a href={s.facebookUrl}
+                <a
+                  href={s.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Facebook">
-                  <Facebook size={22}/>
+                  aria-label="Facebook"
+                >
+                  <Facebook size={20}/>
                 </a>
               )}
 
               {s.instagramUrl && (
-                <a href={s.instagramUrl}
+                <a
+                  href={s.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram">
-                  <Instagram size={22}/>
+                  aria-label="Instagram"
+                >
+                  <Instagram size={20}/>
                 </a>
               )}
 
               {wa && (
-                <a href={`https://wa.me/${wa}`}
+                <a
+                  href={`https://wa.me/${wa}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="WhatsApp">
-                  <MessageCircle size={22}/>
+                  aria-label="WhatsApp"
+                >
+                  <MessageCircle size={20}/>
                 </a>
               )}
-
             </div>
           </div>
 
-          <div className="space-y-4 text-sm text-white/75">
+          <div className="arisha-v2-footer-column">
+            <span className="arisha-v2-footer-eyebrow">
+              EXPLORE
+            </span>
+            <h3>Quick Links</h3>
+
+            <a href="/#product">আমাদের প্রোডাক্ট</a>
+            <a href="/#gallery">প্রোডাক্ট গ্যালারি</a>
+            <a href="/#benefits">বিস্তারিত ও বৈশিষ্ট্য</a>
+          </div>
+
+          <div className="arisha-v2-footer-column">
+            <span className="arisha-v2-footer-eyebrow">
+              GET IN TOUCH
+            </span>
+            <h3>Contact Us</h3>
 
             {s.phone && (
-              <a href={`tel:${s.phone}`}
-                className="flex gap-3 items-center">
+              <a href={`tel:${s.phone}`}>
                 <Phone size={17}/>
-                {s.phone}
+                <span>{s.phone}</span>
               </a>
             )}
 
             {s.email && (
-              <a href={`mailto:${s.email}`}
-                className="flex gap-3 items-center">
+              <a href={`mailto:${s.email}`}>
                 <Mail size={17}/>
-                {s.email}
+                <span>{s.email}</span>
               </a>
             )}
 
             {s.address && (
-              <p className="flex gap-3 items-start">
-                <MapPin size={17} className="shrink-0"/>
-                {s.address}
-              </p>
+              <div className="arisha-v2-address">
+                <MapPin size={17}/>
+                <span>{s.address}</span>
+              </div>
             )}
 
+            {!s.phone && !s.email && !s.address && (
+              <p>অনলাইনে আমাদের সঙ্গে থাকুন।</p>
+            )}
           </div>
-
         </div>
 
-        <div className="border-t border-white/10 mt-8 pt-6 text-sm text-white/50">
-          {s.copyright ||
-            `© ${new Date().getFullYear()} ${s.brandName}. All rights reserved.`}
+        <div className="arisha-v2-footer-bottom">
+          <p>
+            {s.copyright ||
+              `© ${new Date().getFullYear()} ${s.brandName}. All rights reserved.`}
+          </p>
 
           <button
             type="button"
-            className="ml-4 text-white/50 hover:text-white underline"
-            onClick={() =>
-              window.dispatchEvent(
-                new Event("arisha-open-privacy")
-              )
-            }
+            onClick={() => window.dispatchEvent(
+              new Event("arisha-open-privacy")
+            )}
           >
-            Privacy
+            Privacy Settings
           </button>
-
         </div>
-
       </div>
     </footer>
   );

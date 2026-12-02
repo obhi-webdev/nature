@@ -8,6 +8,7 @@ import DynamicSections from "../components/DynamicSections";
 import api from "../api/client";
 import SiteBrand from "../components/SiteBrand";
 import SiteFooter from "../components/SiteFooter";
+import BenefitsMedia from "../components/BenefitsMedia";
 import { useSettings } from "../context/SettingsContext";
 import { useCart } from "../context/CartContext";
 import { useEffect, useState } from "react";
@@ -268,7 +269,7 @@ export default function LandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="arisha-premium-v2 min-h-screen bg-white">
 
       {preview && (
         <div className="bg-[#172e20] text-white text-sm py-3">
@@ -291,7 +292,7 @@ export default function LandingPage() {
           </div>
         )}
 
-        <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-green-950/5">
+        <header className="arisha-v2-header sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-green-950/5">
         <div className="site-container h-[76px] flex items-center justify-between gap-4">
 
           <Link to={preview ? "/?preview=1" : "/"} className="brand-logo">
@@ -352,10 +353,10 @@ export default function LandingPage() {
         </main>
       ) : (
         <main>
-          <section id="product" className="hero-section">
+          <section id="product" className="hero-section arisha-v2-hero">
             <div className="site-container grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
-              <div className="hero-image-frame">
+              <div className="hero-image-frame arisha-v2-image-frame">
                 <ProductImage
                   src={pageContent?.heroImage || product.mainImage}
                   alt={product.name}
@@ -363,7 +364,7 @@ export default function LandingPage() {
                 />
               </div>
 
-              <div className="space-y-6">
+              <div className="arisha-v2-product-info space-y-6">
 
                 <div className="brand-tag">
                   <Leaf size={15} />
@@ -534,9 +535,25 @@ export default function LandingPage() {
 )}
 
           {pageContent?.showBenefits !== false && (
-<section id="benefits" className="bg-[#f4f6ef] section-spacing">
+<section id="benefits" className="arisha-v2-benefits bg-[#f4f6ef] section-spacing">
 
-            <div className="site-container grid lg:grid-cols-2 gap-12 items-center">
+            <div className="site-container grid lg:grid-cols-2 gap-8 lg:gap-12 items-start arisha-v3-benefits-grid">
+
+              {/* ARISHA_BENEFITS_MEDIA_V3 */}
+              {(
+                pageContent?.benefitsMediaType === "image" &&
+                pageContent?.benefitsMediaImage
+              ) || (
+                pageContent?.benefitsMediaType === "video" &&
+                pageContent?.benefitsMediaVideoUrl
+              ) ? (
+                <BenefitsMedia
+                  type={pageContent.benefitsMediaType}
+                  image={pageContent.benefitsMediaImage}
+                  videoUrl={pageContent.benefitsMediaVideoUrl}
+                  title={product.name}
+                />
+              ) : null}
 
               <div>
                 <div className="brand-tag mb-5">
@@ -548,12 +565,26 @@ export default function LandingPage() {
                   {pageContent?.benefitsHeading || "প্রোডাক্টের বিস্তারিত ও বিশেষত্ব"}
                 </h2>
 
-                <p className="text-gray-600 mt-6 leading-relaxed whitespace-pre-line">
-                  {product.description}
-                </p>
+                <div className="arisha-v2-description mt-7">
+                  {String(product.description || "")
+                    .split(/\n+/)
+                    .map(text => text.trim())
+                    .filter(Boolean)
+                    .map((text, index) => (
+                      <p key={index}>{text}</p>
+                    ))}
+                </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-4">
+              <div className={`grid sm:grid-cols-2 gap-4 ${
+                (
+                  pageContent?.benefitsMediaType === "image" &&
+                  pageContent?.benefitsMediaImage
+                ) || (
+                  pageContent?.benefitsMediaType === "video" &&
+                  pageContent?.benefitsMediaVideoUrl
+                ) ? "lg:col-span-2" : ""
+              }`}>
                 {(product.benefits || []).map((benefit, i) => (
                   <div key={i} className="benefit-card">
                     <span className="benefit-icon">

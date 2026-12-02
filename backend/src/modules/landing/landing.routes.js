@@ -16,6 +16,49 @@ const image = z.string().max(2000).refine(value => {
   }
 }, "Valid HTTPS image URL required");
 
+
+// ARISHA_BENEFITS_MEDIA_V3
+const benefitsVideoUrl = z.string().max(2000).refine(
+  value => {
+    if (!value) return true;
+
+    try {
+      const url = new URL(value);
+
+      if (url.protocol !== "https:") return false;
+
+      const host = url.hostname.toLowerCase();
+
+      const youtubeHosts = new Set([
+        "youtube.com",
+        "www.youtube.com",
+        "m.youtube.com",
+        "youtu.be",
+        "youtube-nocookie.com",
+        "www.youtube-nocookie.com",
+      ]);
+
+      if (youtubeHosts.has(host)) {
+        const parts = url.pathname.split("/").filter(Boolean);
+
+        const id = host === "youtu.be"
+          ? parts[0]
+          : url.searchParams.get("v") ||
+            (["embed", "shorts", "live"].includes(parts[0])
+              ? parts[1]
+              : "");
+
+        return /^[A-Za-z0-9_-]{11}$/.test(id || "");
+      }
+
+      return /\.(mp4|webm)$/i.test(url.pathname);
+    } catch {
+      return false;
+    }
+  },
+  "Use a valid HTTPS YouTube, MP4 or WebM URL"
+);
+
 const item = z.object({
   title: z.string().max(200),
   text: z.string().max(5000),
@@ -35,6 +78,11 @@ const schema = z.object({
   heroHeading: z.string().max(200),
   heroSubheading: z.string().max(2000),
   heroImage: image,
+  benefitsMediaType: z.enum([
+    "none", "image", "video"
+  ]),
+  benefitsMediaImage: image,
+  benefitsMediaVideoUrl: benefitsVideoUrl,
   galleryHeading: z.string().max(200),
   benefitsHeading: z.string().max(200),
   showGallery: z.boolean(),
@@ -51,7 +99,10 @@ function serialize(doc) {
   return {
     heroHeading: doc.heroHeading,
     heroSubheading: doc.heroSubheading,
-    heroImage: doc.heroImage,
+    heroImage: doc.heroImage || "",
+    benefitsMediaType: doc.benefitsMediaType || "none",
+    benefitsMediaImage: doc.benefitsMediaImage || "",
+    benefitsMediaVideoUrl: doc.benefitsMediaVideoUrl || "",
     galleryHeading: doc.galleryHeading,
     benefitsHeading: doc.benefitsHeading,
     showGallery: doc.showGallery,

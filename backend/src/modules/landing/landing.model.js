@@ -30,6 +30,23 @@ const landingSchema = new mongoose.Schema({
   heroSubheading: { type: String, default: "" },
   heroImage: { type: String, default: "" },
 
+  // ARISHA_BENEFITS_MEDIA_V3
+  benefitsMediaType: {
+    type: String,
+    enum: ["none", "image", "video"],
+    default: "none",
+  },
+  benefitsMediaImage: {
+    type: String,
+    default: "",
+    maxlength: 2000,
+  },
+  benefitsMediaVideoUrl: {
+    type: String,
+    default: "",
+    maxlength: 2000,
+  },
+
   galleryHeading: {
     type: String,
     default: "প্রোডাক্টটি কাছ থেকে দেখুন",

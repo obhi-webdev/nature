@@ -288,6 +288,90 @@ export default function PageEditor() {
           ))}
         </section>
 
+
+        {/* ARISHA_BENEFITS_MEDIA_V3 */}
+        <section className={cardClass}>
+          <div className="mb-5">
+            <h3 className="text-xl font-bold text-[#183b2b]">
+              Product Details Media
+            </h3>
+            <p className="text-sm text-gray-500 mt-2">
+              Display an image or video alongside
+              the Product Details description.
+            </p>
+          </div>
+
+          <label className="block text-sm font-medium">
+            Media Type
+            <select
+              className={inputClass}
+              value={content.benefitsMediaType || "none"}
+              onChange={e =>
+                update("benefitsMediaType", e.target.value)
+              }
+            >
+              <option value="none">No Media</option>
+              <option value="image">Image</option>
+              <option value="video">Video URL</option>
+            </select>
+          </label>
+
+          {content.benefitsMediaType === "image" && (
+            <div className="mt-5">
+              <p className="font-semibold text-sm">
+                Upload Product Details Image
+              </p>
+
+              {imageField(
+                content.benefitsMediaImage || "",
+                "banner",
+                url => update("benefitsMediaImage", url)
+              )}
+
+              <p className="text-xs text-gray-500 mt-3">
+                Recommended 1200 × 1400 pixels.
+                JPG, PNG or WebP. Maximum 4 MB.
+              </p>
+            </div>
+          )}
+
+          {content.benefitsMediaType === "video" && (
+            <div className="mt-5 space-y-4">
+              <label className="block text-sm font-medium">
+                Video URL
+                <input
+                  type="url"
+                  className={inputClass}
+                  placeholder="https://www.youtube.com/watch?v=..."
+                  value={content.benefitsMediaVideoUrl || ""}
+                  onChange={e => update(
+                    "benefitsMediaVideoUrl",
+                    e.target.value
+                  )}
+                />
+              </label>
+
+              <p className="text-xs text-gray-500">
+                Supports YouTube, HTTPS MP4 and WebM.
+                Video playback requires the visitor
+                to press Play.
+              </p>
+
+              {content.benefitsMediaVideoUrl && (
+                <p className="text-sm text-green-800">
+                  Video URL entered. Save and preview
+                  on the storefront.
+                </p>
+              )}
+            </div>
+          )}
+
+          <p className="mt-5 text-xs text-gray-500">
+            Click Save Page to publish this media.
+            Existing Product Description stays unchanged.
+          </p>
+        </section>
+
         {content.sections.map((section, index) => (
           <section key={index} className={cardClass}>
 
