@@ -23,6 +23,13 @@ import {
 
 const app = express();
 
+// ARISHA_VERCEL_TRUST_PROXY_V1
+// Trust only the nearest proxy hop in Vercel.
+// Avoid trusting all X-Forwarded-For entries.
+if (process.env.VERCEL === "1") {
+  app.set("trust proxy", 1);
+}
+
 app.disable("x-powered-by");
 
 // ARISHA_HTTP_COMPRESSION_V1
