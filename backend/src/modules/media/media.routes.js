@@ -238,6 +238,179 @@ router.post(
   }
 );
 
+
+// ARISHA_IMAGEKIT_DELETE_V2
+const imageDeleteLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 8,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+// Check whether a website configuration currently uses
+// the image before allowing permanent deletion.
+async function findImageReference(url) {
+  const db = Media.db.db;
+
+  const collections = await db.listCollections(
+    {},
+    { nameOnly: true }
+  ).toArray();
+
+  const names = collections
+    .map(entry => entry.name)
+    .filter(name =>
+      /product|landing|setting|seo|page|brand/i.test(name)
+    );
+
+  // Fail closed if no website content collections exist.
+  if (names.length === 0) {
+    return "Website content collections unavailable";
+  }
+
+  function referencesUrl(value) {
+    if (typeof value === "string") {
+      return value === url;
+    }
+
+    if (!value || typeof value !== "object") {
+      return false;
+    }
+
+    if (Array.isArray(value)) {
+      return value.some(referencesUrl);
+    }
+
+    return Object.values(value).some(referencesUrl);
+  }
+
+  for (const name of names) {
+    const docs = await db.collection(name)
+      .find({})
+      .limit(1001)
+      .toArray();
+
+    if (docs.length > 1000) {
+      return "Usage check limit reached: " + name;
+    }
+
+    if (docs.some(referencesUrl)) {
+      return name;
+    }
+  }
+
+  return null;
+}
+
+router.delete(
+  "/:id",
+  imageDeleteLimiter,
+  async (req, res, next) => {
+    try {
+      if (req.admin?.role !== "superadmin") {
+        return res.status(403).json({
+          success: false,
+          message: "Only Superadmin can permanently delete images",
+        });
+      }
+
+      if (!/^[0-9a-fA-F]{24}$/.test(req.params.id)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid media ID",
+        });
+      }
+
+      const media = await Media.findById(req.params.id);
+
+      if (!media) {
+        return res.status(404).json({
+          success: false,
+          message: "Media record not found",
+        });
+      }
+
+      // Only permit files inside this project's ImageKit folder.
+      const endpoint = new URL(
+        process.env.IMAGEKIT_URL_ENDPOINT
+      );
+
+      const imageUrl = new URL(media.url);
+
+      const basePath =
+        endpoint.pathname.replace(/\/$/, "");
+
+      const approvedPrefix =
+        basePath + "/arisha-natural/";
+
+      if (
+        endpoint.protocol !== "https:" ||
+        imageUrl.protocol !== "https:" ||
+        endpoint.origin !== imageUrl.origin ||
+        !imageUrl.pathname.startsWith(approvedPrefix)
+      ) {
+        return res.status(403).json({
+          success: false,
+          message: "Image is outside the approved ImageKit folder",
+        });
+      }
+
+      const reference = await findImageReference(media.url);
+
+      if (reference) {
+        return res.status(409).json({
+          success: false,
+          message:
+            "This image is in use or could not be verified " +
+            "as unused (" + reference + "). " +
+            "Replace its references before deleting.",
+        });
+      }
+
+      const client = getClient();
+
+      try {
+        await client.files.delete(media.fileId);
+      } catch (error) {
+        console.error(
+          "ImageKit deletion failed:",
+          error.statusCode || error.name
+        );
+
+        return res.status(502).json({
+          success: false,
+          message:
+            "ImageKit deletion failed. " +
+            "The Media Library record was preserved.",
+        });
+      }
+
+      const result = await Media.deleteOne({
+        _id: media._id,
+        fileId: media.fileId,
+      });
+
+      if (result.deletedCount !== 1) {
+        return res.status(500).json({
+          success: false,
+          message:
+            "ImageKit file deleted, but the MongoDB record " +
+            "could not be removed. Manual reconciliation required.",
+        });
+      }
+
+      return res.json({
+        success: true,
+        message: "Image deleted from ImageKit and Media Library",
+        deletedId: String(media._id),
+      });
+
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
 router.use((error, req, res, next) => {
   if (error instanceof multer.MulterError) {
     return res.status(400).json({

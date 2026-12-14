@@ -73,6 +73,7 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [deletingMediaId, setDeletingMediaId] = useState(null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [sidebar, setSidebar] = useState(false);
@@ -207,6 +208,51 @@ export default function AdminDashboard() {
       );
     } finally {
       setUploading(false);
+    }
+  }
+
+
+  // ARISHA_IMAGEKIT_DELETE_V2
+  async function deleteMedia(item) {
+    if (!item?._id || deletingMediaId) return;
+
+    const accepted = window.confirm(
+      `Permanently delete "${item.name}" from ImageKit and Media Library? This cannot be undone.`
+    );
+
+    if (!accepted) return;
+
+    setDeletingMediaId(item._id);
+    setError("");
+    setMessage("");
+
+    try {
+      const { data } = await api.delete(
+        `/media/${encodeURIComponent(item._id)}`,
+        { timeout: 60000 }
+      );
+
+      if (!data?.success) {
+        throw new Error("Image deletion was not confirmed");
+      }
+
+      setMedia(previous =>
+        previous.filter(file => file._id !== item._id)
+      );
+
+      setMessage(
+        "Image deleted from ImageKit and Media Library."
+      );
+
+    } catch (error) {
+      setError(
+        error.response?.data?.message ||
+        error.message ||
+        "Unable to delete image."
+      );
+
+    } finally {
+      setDeletingMediaId(null);
     }
   }
 
@@ -708,19 +754,34 @@ export default function AdminDashboard() {
                       <p className="text-gray-500 mb-3">
                         {item.category}
                       </p>
-                      <button
-                        className="text-green-800 font-medium"
-                        onClick={async () => {
-                          try {
-                            await navigator.clipboard.writeText(item.url);
-                            setMessage("Image URL copied.");
-                          } catch {
-                            setError("Unable to copy image URL.");
-                          }
-                        }}
-                      >
-                        Copy URL
-                      </button>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          className="text-green-800 font-medium"
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(item.url);
+                              setMessage("Image URL copied.");
+                            } catch {
+                              setError("Unable to copy image URL.");
+                            }
+                          }}
+                        >
+                          Copy URL
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => deleteMedia(item)}
+                          disabled={deletingMediaId !== null}
+                          className="rounded-lg border border-red-200 px-3 py-2 text-red-700 font-semibold hover:bg-red-50 disabled:opacity-50"
+                          aria-label={`Delete ${item.name}`}
+                        >
+                          {deletingMediaId === item._id
+                            ? "Deleting..."
+                            : "Delete"}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
